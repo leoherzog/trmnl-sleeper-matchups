@@ -7,12 +7,14 @@
     "bracket_type": null,
     "league": {
       "name": "Hope Gang League",
+      "vestaboard_name": "HOPE GANG LEAGUE",
       "avatar": "0936133c65afac68a1c5330d1d7cde39",
       "season": "2025"
     },
     "season_start_date": "2026-09-09",
     "my_team": {
       "team_name": "Illegal Use of Hands",
+      "vestaboard_name": "ILLEGAL USE OF HANDS",
       "username": "leoherzog",
       "avatar": "https://sleepercdn.com/uploads/57f5f50c3f9f9b5ebdf345e5b4fea6e1"
     },
@@ -22,6 +24,7 @@
     "status_text": null,
     "winner": {
       "team_name": "Fields of Dreams",
+      "vestaboard_name": "FIELDS OF DREAMS",
       "username": "OnlyIndianaJetsFan",
       "avatar": null
     },

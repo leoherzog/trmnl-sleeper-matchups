@@ -10,11 +10,33 @@
  *          { league_id, user_team, mode, test_status, test_week }
  * Any missing IDX_* payload is fetched here directly, so the function also works standalone.
  *
- * Output: { sleeper: {...} } — a single, display-ready object consumed by shared.liquid.
+ * Output: { sleeper: {...} } — a single, display-ready object consumed by shared.liquid
+ * and the Vestaboard composition (vestaboard.json).
  *   view: 'pre_season' | 'matchup' | 'status' | 'winner' | 'none'
  */
 
 const API = 'https://api.sleeper.app/v1';
+
+const BOARD_COLUMNS = 22;
+// Everything a Vestaboard flap cannot show; TRMNL leaves those cells blank.
+const NOT_ON_BOARD = /[^A-Z0-9 !@#$()\-+&=;:'"%,./?°]/g;
+
+// A name in the Vestaboard's character set, cut at a word to fit one row.
+function vestaboardText(text) {
+  const flat = String(text || '')
+    .normalize('NFKD')
+    .replace(/\p{M}/gu, '')
+    .replace(/[‘’‛′]/g, "'")
+    .replace(/[“”‟]/g, '"')
+    .replace(/[‐‑‒–—―]/g, '-')
+    .toUpperCase()
+    .replace(NOT_ON_BOARD, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (flat.length <= BOARD_COLUMNS) return flat;
+  const space = flat.lastIndexOf(' ', BOARD_COLUMNS);
+  return flat.slice(0, space >= BOARD_COLUMNS / 2 ? space : BOARD_COLUMNS);
+}
 
 async function getJson(url) {
   const res = await fetch(url);
@@ -36,6 +58,7 @@ function teamName(user) {
 function profile(user) {
   return {
     team_name: teamName(user),
+    vestaboard_name: vestaboardText(teamName(user)),
     username: (user && user.display_name) || '',
     avatar: (user && user.metadata && user.metadata.avatar) || null,
   };
@@ -205,7 +228,12 @@ async function run(input) {
     out.week = week;
     out.is_playoffs = isPlayoffs;
     out.playoff_round = round;
-    out.league = { name: league.name, avatar: league.avatar || null, season: league.season };
+    out.league = {
+      name: league.name,
+      vestaboard_name: vestaboardText(league.name),
+      avatar: league.avatar || null,
+      season: league.season,
+    };
     out.season_start_date = nfl.season_start_date || null;
 
     const myUser = findUser(users, fields.user_team);

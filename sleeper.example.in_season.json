@@ -7,18 +7,21 @@
     "bracket_type": null,
     "league": {
       "name": "CITFL (Taylor's Version)",
+      "vestaboard_name": "CITFL (TAYLOR'S",
       "avatar": "c3a889c4942c4ece9e5d9129286ef3fe",
       "season": "2026"
     },
     "season_start_date": "2026-09-09",
     "my_team": {
       "team_name": "The Happy Foxes",
+      "vestaboard_name": "THE HAPPY FOXES",
       "username": "leoherzog",
       "avatar": "https://sleepercdn.com/uploads/cdb16a08d8937d016a6eab06cd2935f0.jpg"
     },
     "view": "matchup",
     "team1": {
       "team_name": "The Happy Foxes",
+      "vestaboard_name": "THE HAPPY FOXES",
       "username": "leoherzog",
       "avatar": "https://sleepercdn.com/uploads/cdb16a08d8937d016a6eab06cd2935f0.jpg",
       "record": "",
@@ -29,6 +32,7 @@
     },
     "team2": {
       "team_name": "Actually Paying Attention",
+      "vestaboard_name": "ACTUALLY PAYING",
       "username": "AgentSmith630",
       "avatar": null,
       "record": "",
