@@ -9,6 +9,7 @@
  *   trmnl  global variables, incl. plugin_settings.custom_fields_values
  *          { league_id, user_team, mode, test_status, test_week }
  * Any missing IDX_* payload is fetched here directly, so the function also works standalone.
+ * The help-text example league ID returns fixed demo data without calling Sleeper.
  *
  * Output: { sleeper: {...} } — a single, display-ready object consumed by shared.liquid
  * and the Vestaboard composition (vestaboard.json).
@@ -182,11 +183,39 @@ async function resolvePlayoffs(leagueId, rosterId, round) {
   return { outcome: 'matchup', opponent, bracket_type: type };
 }
 
+// ---- Demo ----
+
+// The example ID from the League ID help text; Sleeper answers 404 for it.
+const DEMO_LEAGUE_ID = '1122334455667788990';
+
+// A fixed mid-season matchup in the same shape run() returns.
+function demoSleeper() {
+  const home = { display_name: 'sleeperfan', metadata: { team_name: 'The Ghosted Secondary' } };
+  const away = { display_name: 'gridirongreg', metadata: { team_name: 'Full Refresh Blitz' } };
+  return {
+    status: 'in_season',
+    week: 8,
+    is_playoffs: false,
+    playoff_round: 0,
+    bracket_type: null,
+    league: { name: 'Demo League', vestaboard_name: vestaboardText('Demo League'), avatar: null, season: '2026' },
+    season_start_date: null,
+    my_team: profile(home),
+    view: 'matchup',
+    team1: team(home, { metadata: { record: 'WWLWWLW' }, settings: { wins: 5, losses: 2 } }, 98.42, 121.36),
+    team2: team(away, { metadata: { record: 'LWWLWLW' }, settings: { wins: 4, losses: 3 } }, 86.1, 112.75),
+    status_text: null,
+    winner: null,
+    error: null,
+  };
+}
+
 // ---- Main ----
 
 async function run(input) {
   input = input || {};
   const fields = (input.trmnl && input.trmnl.plugin_settings && input.trmnl.plugin_settings.custom_fields_values) || {};
+  if (String(fields.league_id || '').trim() === DEMO_LEAGUE_ID) return { sleeper: demoSleeper() };
 
   const out = {
     status: null,
